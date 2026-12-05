@@ -2,99 +2,113 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NARINRA — narrskh</title><meta name="theme-color" content="#07040f"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07040f;--fg:#f3eefc;--mute:#9a8fb8;--ac:#b9a2ff;--font:'Inter Tight',system-ui,Arial,sans-serif;--pad:20px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--bg:#07040f;--fg:#f3eefc;--mute:#a79cc6;--ac:#c4b0ff;--font:'Inter Tight',system-ui,Arial,sans-serif;--pad:clamp(20px,3.4vw,56px);--ease:cubic-bezier(.16,1,.3,1);
+--h1:clamp(46px,13vw,170px);--h2:clamp(32px,10vw,110px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{color-scheme:dark;background:var(--bg)}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);overflow-x:hidden;font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:.95}
 a{color:inherit;text-decoration:none}
 body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.2;background:url(img/noise.png);animation:gr .5s steps(1) infinite}
 @keyframes gr{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:50px -70px}75%{background-position:-30px -20px}}
-/* loader */
 #ld{position:fixed;inset:0;z-index:98;background:#000;display:flex;align-items:flex-end;padding:var(--pad);transition:transform 1.1s var(--ease)}
-#ld.o{transform:translateY(-100%)}#n{font-size:34vw;font-weight:800;line-height:.75;filter:url(#gr)}
-/* stacked panels = efek tab/history */
+#ld.o{transform:translateY(-100%)}#n{font-size:26vw;font-weight:800;line-height:.75;filter:url(#gr)}
+/* tiap bagian "ditahan" dulu (pin) supaya semua teks sempat tampil */
+.sc{height:calc(100vh*(var(--x) + 2));height:calc(100svh*(var(--x) + 2));margin-bottom:-100vh;margin-bottom:-100svh}
+.sc:last-child{height:calc(100vh*(var(--x) + 1));height:calc(100svh*(var(--x) + 1));margin-bottom:0}
 .pn{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;border-radius:28px 28px 0 0;transform-origin:50% 0;background:var(--bg);box-shadow:0 -24px 60px rgba(0,0,0,.65)}
-.pn:first-of-type{border-radius:0}
+#hero{border-radius:0}
 .bg{position:absolute;inset:-8%;background:url(img/bg.jpg) var(--bp,50% 50%)/cover,radial-gradient(circle at 20% 15%,#c9a8ff,#4a3bd1 40%,#07040f 75%);filter:hue-rotate(var(--h,0deg))}.on .bg{animation:dr 22s ease-in-out infinite alternate}
 @keyframes dr{to{transform:scale(1.18) translate(3%,-3%)}}
 .pn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#07040f66,#07040f00 45%,#07040f99)}.pn::after{content:"";position:absolute;inset:0;z-index:5;background:#000;opacity:var(--d,0);pointer-events:none}
 .in{position:relative;z-index:2;height:100%;padding:calc(var(--pad) + env(safe-area-inset-top)) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.ft{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;letter-spacing:-.01em;padding-right:0}
-.on .gt,#cta.s{filter:url(#gr)}.lg{position:absolute;left:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));width:64px;height:64px}
-.sm{font-size:clamp(15px,4.4vw,24px);line-height:1}
+.ft{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;letter-spacing:-.01em;color:var(--mute)}
+.on .gt,#cta.s{filter:url(#gr)}
+.sm{font-size:clamp(15px,4.2vw,22px);line-height:1.05;max-width:26ch}
+.h2{font-size:var(--h2);font-weight:800;letter-spacing:-.06em;line-height:.88}
+.it{will-change:opacity}
 /* hero */
-#hero .in{justify-content:center;align-items:center}
-#hero h1{font-size:23.5vw;font-weight:800;letter-spacing:-.07em;line-height:.8;max-width:100%}
-@media(min-width:900px){#hero h1{font-size:min(23.5vw,360px)}}
-/* big stacked words */
-.wd{font-size:min(12.5vw,150px);font-weight:800;line-height:.92;text-align:center;margin:auto 0;letter-spacing:-.06em}
+#hero .in{justify-content:center;align-items:center;text-align:center}.subw{position:relative;z-index:3;pointer-events:none;margin-top:calc(var(--h1)*-.5);opacity:0}
+.rdy .subw{animation:bl 1.5s var(--ease) .55s both,fl 6s ease-in-out 2.2s infinite alternate}
+@keyframes bl{from{opacity:0;filter:blur(14px);clip-path:inset(0 100% 0 0)}to{opacity:1;filter:blur(0);clip-path:inset(-20%)}}
+@keyframes fl{to{translate:0 -7px}}
+.sub{font-family:'Pinyon Script','Great Vibes',cursive;text-transform:none;font-weight:400;letter-spacing:0;line-height:1;white-space:nowrap;font-size:calc(var(--h1)*.78);padding:.1em .3em;transform:translate(var(--mx,0px),calc(var(--my,0px) + var(--sd,0px))) rotate(-4deg);transition:transform .5s ease-out;
+background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%) 150% 0/250% 100% no-repeat,linear-gradient(rgba(150,110,255,.5),rgba(150,110,255,.5));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(226,214,255,.85);animation:sh 4.5s ease-in-out 2.4s infinite}
+@keyframes sh{0%{background-position:150% 0,0 0}60%,100%{background-position:-50% 0,0 0}}
+.on .sub{filter:url(#gr2)}
+#hero h1{translate:calc(var(--mx,0px)*-.6) calc(var(--my,0px)*-.6);transition:translate .5s ease-out}
+@media(prefers-reduced-motion:reduce){.subw{opacity:1}}
+#hero h1{font-size:var(--h1);font-weight:800;letter-spacing:-.07em;line-height:.85}
+.lg{position:absolute;left:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));width:clamp(44px,6vw,72px);height:auto;animation:rot 24s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+@media(min-width:900px){:root{--h1:min(9vw,150px);--h2:min(7vw,100px)}}
+/* skill */
+.sks{margin:auto 0;display:flex;flex-direction:column;gap:.1em}
+.sk{display:flex;align-items:center;gap:.28em;font-size:min(10vw,7vh);font-weight:800;letter-spacing:-.05em;line-height:1.02}
+.sk svg{width:.8em;height:.8em;flex:none;fill:none;stroke:var(--ac);color:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.sk{font-size:min(6.2vw,7.4vh)}}
 /* carousel */
-.cr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:auto calc(var(--pad)*-1);padding:0 9vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.cr{display:flex;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:auto calc(var(--pad)*-1);padding:0 9vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
 .cr::-webkit-scrollbar{display:none}.cr.dg{scroll-snap-type:none;cursor:grabbing}
-.cd{flex:0 0 82vw;max-width:760px;aspect-ratio:16/10;scroll-snap-align:center;position:relative;overflow:hidden;background:#150d2a;border-radius:3px;transition:transform .2s,filter .2s,opacity .2s}
-.cd.pt{aspect-ratio:3/4;flex-basis:68vw;max-width:420px}
+.cd{flex:0 0 82vw;max-width:760px;aspect-ratio:16/10;scroll-snap-align:center;position:relative;overflow:hidden;background:#150d2a;border-radius:4px;transition:transform .2s,filter .2s,opacity .2s}
+.cd.pt{aspect-ratio:3/4;flex-basis:66vw;max-width:420px}.cd.ph{aspect-ratio:4/5;flex-basis:72vw}
 .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .cd i{position:absolute;inset:0;display:grid;place-items:center;font:500 11px var(--font);letter-spacing:.2em;color:var(--mute);font-style:normal;text-align:center;padding:10px}
-.cd.tx{padding:22px;display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(20px,5.4vw,34px);line-height:1;background:#ffffff0d;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff1f;text-transform:none;letter-spacing:-.04em}
+.cd.tx{padding:22px;display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(20px,5.4vw,32px);line-height:1;background:#ffffff0d;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff1f;text-transform:none;letter-spacing:-.04em}
 .cd.tx small{display:block;font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;margin-bottom:12px;font-weight:500}
-.cd.ph{aspect-ratio:4/5;flex-basis:74vw}
-.hint{margin-top:16px;font-size:11px;letter-spacing:.2em;color:var(--mute);font-weight:500;text-align:center}.hint b{display:inline-block;animation:ar 1.4s ease-in-out infinite}@keyframes ar{50%{transform:translateX(8px)}}
-.rows{margin-top:18px;font-size:clamp(14px,4vw,20px);letter-spacing:-.02em;line-height:1.5}
+@media(min-width:900px){.cr{padding:0 var(--pad)}.cd,.cd.pt,.cd.ph{flex:0 0 auto;height:min(56vh,560px);width:auto;max-width:none}.cd.tx{font-size:clamp(22px,2.2vw,34px);padding:28px}.sm{font-size:clamp(16px,1.5vw,24px)}}
+.hint{margin-top:14px;font-size:11px;letter-spacing:.2em;color:var(--mute);font-weight:500;text-align:center}.hint b{display:inline-block;animation:ar 1.4s ease-in-out infinite}@keyframes ar{50%{transform:translateX(8px)}}
+.rows{margin-top:16px;font-size:clamp(14px,4vw,20px);letter-spacing:-.02em;line-height:1.5}
 .rows div{display:flex;justify-content:space-between}.rows span{color:var(--mute)}
-/* contact + cta */
-#cta{position:fixed;right:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));z-index:80;font-size:clamp(15px,4.6vw,24px);mix-blend-mode:difference;color:#fff;opacity:0;transform:translateY(20px);transition:.6s var(--ease)}
+@media(min-width:900px){.rows{max-width:420px;font-size:18px}}
+#cta{position:fixed;right:var(--pad);bottom:calc(var(--pad) + env(safe-area-inset-bottom));z-index:80;font-size:clamp(15px,4.2vw,22px);mix-blend-mode:difference;color:#fff;opacity:0;transform:translateY(20px);transition:.6s var(--ease)}
 #cta.s{opacity:1;transform:none}
-.mail{font-size:min(10vw,120px);font-weight:800;line-height:.9;letter-spacing:-.06em;word-break:break-all;margin:auto 0 24px;display:block}
+.mail{font-size:min(8.6vw,96px);font-weight:800;line-height:.92;letter-spacing:-.06em;word-break:break-all;margin:auto 0 22px;display:block}
 .so{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-.sp .c{display:inline-block;opacity:0;transform:translateY(40%);filter:blur(12px);transition:.9s var(--ease);transition-delay:calc(var(--i)*25ms)}
+.sp .c{display:inline-block;opacity:0;transform:translateY(45%);filter:blur(12px);transition:.9s var(--ease);transition-delay:calc(var(--i)*25ms)}
 .sp.v .c{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<!-- Efek teks pecah/berbutir (noise) -->
 <svg width="0" height="0" style="position:absolute"><filter id="gr" x="-5%" y="-5%" width="110%" height="110%">
 <feTurbulence id="tb" type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="1" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -5.2" result="m"/>
-<feComposite in="d" in2="m" operator="in"/></filter></svg>
-
-<div id="ld"><div id="n" class="gt">0</div></div>
-<a id="cta" href="#ct" class="gt">HUBUNGI SAYA</a>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  22 0 0 0 -6.6" result="m"/>
+<feComposite in="d" in2="m" operator="in"/></filter><filter id="gr2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="ld"><div id="n">0</div></div>
+<a id="cta" href="https://www.instagram.com/narinrasilakhadijah/" target="_blank" rel="noopener">HUBUNGI SAYA</a>
 <main id="app">
 
 <!-- PAGE 1: hanya NARINRA -->
-<section class="pn" id="hero" style="--bp:30% 40%"><div class="bg"></div><div class="in"><h1 class="gt">NARINRA</h1><div class="gt"><svg class="lg" viewBox="0 0 100 100"><path fill-rule="evenodd" fill="#fff" d="M50.0,6.0 L58.7,32.0 L84.4,22.6 L69.5,45.5 L92.9,59.8 L65.6,62.5 L69.1,89.6 L50.0,70.0 L30.9,89.6 L34.4,62.5 L7.1,59.8 L30.5,45.5 L15.6,22.6 L41.3,32.0Z M58 50a8 8 0 1 0-16 0a8 8 0 1 0 16 0Z"/></svg></div></div></section>
+<div class="sc" data-x="0" style="--x:0"><section class="pn" id="hero" style="--bp:30% 40%"><div class="bg"></div><div class="in">
+  <div class="it"><h1 class="gt sp" data-sp>NARINRA</h1></div>
+  <div class="it subw"><div class="sub">Sila Khadijah</div></div>
+  <svg class="lg" viewBox="0 0 100 100"><path fill-rule="evenodd" fill="#fff" d="M50.0,6.0 L58.7,32.0 L84.4,22.6 L69.5,45.5 L92.9,59.8 L65.6,62.5 L69.1,89.6 L50.0,70.0 L30.9,89.6 L34.4,62.5 L7.1,59.8 L30.5,45.5 L15.6,22.6 L41.3,32.0Z M58 50a8 8 0 1 0-16 0a8 8 0 1 0 16 0Z"/></svg>
+</div></section></div>
 
-<!-- TENTANG: geser kanan -->
-<section class="pn" style="--bp:70% 20%;--h:15deg"><div class="bg"></div><div class="in">
-  <div class="sm sp" data-sp>Narinra Sila Khadijah — narrskh</div>
-  <div class="cr">
+<!-- TENTANG -->
+<div class="sc" data-x="1.2" style="--x:1.2"><section class="pn" style="--bp:70% 20%;--h:15deg"><div class="bg"></div><div class="in">
+  <div class="it sm sp" data-sp>Narinra Sila Khadijah — narrskh</div>
+  <div class="it cr">
     <div class="cd pt ph"><img src="foto.jpg" alt="Narinra" onerror="this.remove()"></div>
     <div class="cd tx pt"><small>Tentang</small>Suka banget ngoding, bikin desain UI/UX dan poster komersial.</div>
     <div class="cd tx pt"><small>Prestasi</small>OSN Matematika 2019, OPSI 2022, Finalis KSR 2026, Top 50 Academy of Champion.</div>
   </div>
-  <div class="hint">GESER <b>→</b></div>
-  <div class="ft"><span>TENTANG</span><span>/01</span></div></div></section>
-
-<!-- KEAHLIAN -->
-<section class="pn" style="--bp:20% 80%;--h:-15deg"><div class="bg"></div><div class="in">
-  <div class="sm">Setiap detail, dari ide sampai rilis.</div>
-  <div class="wd gt">FIGMA<br>ADOBE<br>DAVINCI<br>JAVA · PHP<br>PYTHON<br>SQL<br>MS OFFICE<br>ANALISIS DATA</div>
-  <div class="ft"><span>KEAHLIAN</span><span>/02</span></div></div></section>
+  <div class="it hint">GESER <b>→</b></div>
+  <div class="ft"><span>TENTANG</span><span>/01</span></div></div></section></div>
 
 <div id="gen"></div>
 
 <!-- KONTAK -->
-<section class="pn" id="ct" style="--bp:50% 100%"><div class="bg"></div><div class="in">
-  <div class="sm sp" data-sp>Punya proyek? Yuk bikin bareng.</div>
-  <a class="mail gt" href="mailto:rokotokjpeg@gmail.com">RokotokJPEG<br>@GMAIL.COM</a>
-  <div class="so"><a href="#">INSTAGRAM</a><a href="#">LINKEDIN</a><a href="#">BEHANCE</a><a href="#">GITHUB</a></div>
-  <div class="ft" style="margin-top:24px"><span>© NARINRA 2026</span><span>/05</span></div></div></section>
+<div class="sc" data-x="1" style="--x:1"><section class="pn" id="ct" style="--bp:50% 100%"><div class="bg"></div><div class="in">
+  <div class="it sm sp" data-sp>Punya proyek? Chat langsung lewat Instagram.</div>
+  <div class="it"><a class="mail gt" href="https://www.instagram.com/narinrasilakhadijah/" target="_blank" rel="noopener">@NARINRASILA<br>KHADIJAH</a></div>
+  <div class="it so"><a href="https://www.instagram.com/narinrasilakhadijah/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.linkedin.com/in/narinra-sila-khadijah-773485454/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://www.behance.net/narinrasilakh" target="_blank" rel="noopener">BEHANCE</a><a href="https://github.com/narrskh" target="_blank" rel="noopener">GITHUB</a></div>
+  <div class="ft" style="margin-top:24px"><span>© NARINRA 2026</span><span>/05</span></div></div></section></div>
 </main>
 
 <script>
-/* ===== EDIT DI SINI: prestasi & karya ===== */
+/* ===== EDIT DI SINI: skill, prestasi & karya ===== */
+const SKILL=[["Figma","figma"],["Adobe","adobe"],["DaVinci","dv"],["Java","java"],["PHP","php"],["Python","py"],["SQL","sql"],["MS Office","office"],["Analisis Data","data"]];
 const PRESTASI=[
  ["Finalis Kompetisi Sains Ruangguru","2026"],
  ["Top 50 Seleksi Academy of Champion","2026"],
@@ -105,43 +119,62 @@ const KARYA=[
  {judul:"Karya 1",kategori:"UI/UX",tahun:"2026",link:"#",gambar:["img/karya1-1.jpg","img/karya1-2.jpg","img/karya1-3.jpg"]},
  {judul:"Karya 2",kategori:"Poster",tahun:"2025",link:"#",gambar:["img/karya2-1.jpg","img/karya2-2.jpg"]},
  {judul:"Karya 3",kategori:"Web / Coding",tahun:"2025",link:"#",gambar:["img/karya3-1.jpg","img/karya3-2.jpg"]}];
-/* ========================================= */
+/* ================================================= */
+const F='<g fill="currentColor" stroke="none">',E='</g>';
+const IC={
+ figma:F+'<path d="M8 2h4v6H8a3 3 0 0 1 0-6zM12 2h4a3 3 0 0 1 0 6h-4zM8 8h4v6H8a3 3 0 0 1 0-6zM8 14h4v3a3 3 0 1 1-4-3zM12 8h1a3 3 0 1 1 0 6h-1z"/>'+E,
+ adobe:F+'<path d="M13.5 4H22v16zM10.5 4H2v16zM12 10l4.6 10h-3.200l-1.4-3.300H8.800z"/>'+E,
+ dv:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1.6" fill="currentColor"/><circle cx="8" cy="14.5" r="1.6" fill="currentColor"/><circle cx="16" cy="14.5" r="1.6" fill="currentColor"/>',
+ java:'<path d="M5 11h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 12h1.500a2 2 0 0 1 0 5H16M9 3c2 2-1 3 1 5M13 3c2 2-1 3 1 5"/>',
+ php:'<ellipse cx="12" cy="12" rx="10" ry="6"/><text x="12" y="14.8" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none">php</text>',
+ py:'<path d="M8 8V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-4a2 2 0 0 0-2 2v2M16 16v2a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3v-4a2 2 0 0 1 2-2h4"/>',
+ sql:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ office:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ data:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>'};
 const bgs=["10% 30%","90% 60%","40% 90%","60% 10%"],hs=[20,-20,35,-35];
-let html=`<section class="pn" style="--bp:80% 70%;--h:25deg"><div class="bg"></div><div class="in"><div class="sm">Prestasi</div>
-<div class="cr">${PRESTASI.map(p=>`<div class="cd tx pt"><small>${p[1]}</small>${p[0]}</div>`).join("")}</div>
-<div class="hint">GESER <b>→</b></div><div class="ft"><span>PRESTASI</span><span>/03</span></div></div></section>`;
-KARYA.forEach((k,i)=>{html+=`<section class="pn" style="--bp:${bgs[i%4]};--h:${hs[i%4]}deg"><div class="bg"></div><div class="in">
-<h2 class="gt" style="font-size:min(15vw,190px);font-weight:800;letter-spacing:-.06em;line-height:.85">${k.judul}</h2>
-<div class="cr">${k.gambar.map(g=>`<div class="cd"><img src="${g}" alt="" onerror="this.remove()"><i>TARUH ${g.split("/").pop()}</i></div>`).join("")}</div>
-<div class="hint">GESER <b>→</b></div>
-<div class="rows"><div><span>Kategori</span>${k.kategori}</div><div><span>Tahun</span>${k.tahun}</div><div><span>Link</span><a href="${k.link}">Lihat ↗</a></div></div>
-<div class="ft" style="margin-top:14px"><span>KARYA TERBAIK</span><span>/04</span></div></div></section>`});
+const sec=(x,bp,h,inner)=>`<div class="sc" data-x="${x}" style="--x:${x}"><section class="pn" style="--bp:${bp};--h:${h}deg"><div class="bg"></div><div class="in">${inner}</div></section></div>`;
+let html=sec(3,"20% 80%",-15,`<div class="it sm sp" data-sp>Setiap detail, dari ide sampai rilis.</div><div class="sks">${SKILL.map(s=>`<div class="it sk" data-dm="1"><svg viewBox="0 0 24 24">${IC[s[1]]}</svg><span class="gt">${s[0]}</span></div>`).join("")}</div><div class="ft"><span>KEAHLIAN</span><span>/02</span></div>`);
+html+=sec(1,"80% 70%",25,`<div class="it sm sp" data-sp>Prestasi</div><div class="it cr">${PRESTASI.map(p=>`<div class="cd tx pt"><small>${p[1]}</small>${p[0]}</div>`).join("")}</div><div class="it hint">GESER <b>→</b></div><div class="ft"><span>PRESTASI</span><span>/03</span></div>`);
+KARYA.forEach((k,i)=>{html+=sec(1.2,bgs[i%4],hs[i%4],`<div class="it"><h2 class="h2 gt">${k.judul}</h2></div>
+<div class="it cr">${k.gambar.map(g=>`<div class="cd"><img src="${g}" alt="" onerror="this.remove()"><i>TARUH ${g.split("/").pop()}</i></div>`).join("")}</div>
+<div class="it hint">GESER <b>→</b></div>
+<div class="it rows"><div><span>Kategori</span>${k.kategori}</div><div><span>Tahun</span>${k.tahun}</div><div><span>Link</span><a href="${k.link}">Lihat ↗</a></div></div>
+<div class="ft" style="margin-top:14px"><span>KARYA TERBAIK</span><span>/04</span></div>`)});
 document.getElementById("gen").outerHTML=html;
 
-// split teks
-document.querySelectorAll("[data-sp]").forEach(e=>{let i=0;e.innerHTML=e.textContent.split(" ").map(w=>`<span style="display:inline-block;overflow:hidden">${[...w].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");});
-// loader
+document.querySelectorAll("[data-sp]").forEach(e=>{let i=0;e.innerHTML=e.textContent.split(" ").map(w=>`<span style="display:inline-block;overflow:hidden;padding:0 .02em .12em">${[...w].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ")});
+let ready=0;const hr=document.getElementById("hero");addEventListener("pointermove",e=>{if(scrollY>innerHeight*.6)return;hr.style.setProperty("--mx",((e.clientX/innerWidth-.5)*32).toFixed(1)+"px");hr.style.setProperty("--my",((e.clientY/innerHeight-.5)*20).toFixed(1)+"px")});
 const N=document.getElementById("n"),L=document.getElementById("ld");let n=0;
-const T=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*8));N.textContent=n;if(n>=100){clearInterval(T);setTimeout(()=>{L.classList.add("o");vis()},300)}},40);
-// noise "mendidih" pada teks
+const T=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*8));N.textContent=n;if(n>=100){clearInterval(T);setTimeout(()=>{L.classList.add("o");setTimeout(()=>{ready=1;hr.classList.add("rdy");upd()},450)},300)}},40);
 const tb=document.getElementById("tb");let s=1;setInterval(()=>{if(!document.hidden)tb.setAttribute("seed",s=(s+1)%60)},150);
-// carousel: blur/skala kartu samping + drag mouse
+// carousel: kartu samping blur + drag mouse
 document.querySelectorAll(".cr").forEach(c=>{
-  const fx=()=>{const r=c.getBoundingClientRect(),m=r.left+r.width/2;c.querySelectorAll(".cd").forEach(d=>{const b=d.getBoundingClientRect(),k=Math.min(Math.abs(b.left+b.width/2-m)/r.width,1);d.style.transform=`scale(${1-k*.12})`;d.style.filter=`blur(${k*4}px)`;d.style.opacity=1-k*.45;const im=d.querySelector("img");if(im)im.style.transform=`scale(1.15) translateX(${((b.left+b.width/2-m)/r.width)*-30}px)`})};
+  const fx=()=>{const r=c.getBoundingClientRect(),m=r.left+r.width/2;c.querySelectorAll(".cd").forEach(d=>{const b=d.getBoundingClientRect(),o=(b.left+b.width/2-m)/r.width,k=Math.min(Math.abs(o),1);d.style.transform=`scale(${1-k*.1})`;d.style.filter=`blur(${k*4}px)`;d.style.opacity=1-k*.45;const im=d.querySelector("img");if(im&&!d.classList.contains("ph"))im.style.transform=`scale(1.08) translateX(${o*-16}px)`})};
   let q=0;c.addEventListener("scroll",()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;fx()})}},{passive:true});fx();addEventListener("resize",fx);
   let dn=0,x0=0,s0=0;
   c.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=1;x0=e.clientX;s0=c.scrollLeft;c.classList.add("dg")});
   addEventListener("pointermove",e=>{if(dn)c.scrollLeft=s0-(e.clientX-x0)});
   addEventListener("pointerup",()=>{if(dn){dn=0;c.classList.remove("dg")}});
 });
-// efek tumpukan tab/history (hanya panel yang perlu dihitung)
-const P=[...document.querySelectorAll(".pn")],cta=document.getElementById("cta"),sps=document.querySelectorAll(".sp");let busy=0;
+// tumpukan tab + teks tampil bertahap (blur saat naik/turun)
+const cl=(v,a=0,b=1)=>Math.min(Math.max(v,a),b);
+const P=[...document.querySelectorAll(".pn")],cta=document.getElementById("cta");let busy=0;
+P.forEach(p=>{p._sc=p.parentNode;p._x=+p._sc.dataset.x;p._it=[...p.querySelectorAll(".it")]});
 function upd(){busy=0;const H=innerHeight;
   P.forEach((p,i)=>{const nx=P[i+1],top=p.getBoundingClientRect().top;let k=1;
-    if(nx){k=Math.min(Math.max(nx.getBoundingClientRect().top/H,0),1);
+    if(nx){k=cl(nx.getBoundingClientRect().top/H);
       if(k<1||p._k<1){p.style.transform=k<1?`scale(${1-(1-k)*.1})`:"";p.style.setProperty("--d",((1-k)*.65).toFixed(2))}}
-    p._k=k;const on=top<H*.95&&k>.04;if(on!==p._on){p._on=on;p.classList.toggle("on",on)}});
-  cta.classList.toggle("s",scrollY>H*.5);
-  sps.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<H*.9&&r.bottom>0)e.classList.add("v")})}
+    p._k=k;const on=top<H*.95&&k>.04;if(on!==p._on){p._on=on;p.classList.toggle("on",on)}
+    const sr=p._sc.getBoundingClientRect();
+    if(sr.top<H&&sr.bottom>0){
+      const e=1-cl(sr.top/H),pr=p._x?cl(-sr.top/(p._x*H)):1,m=p._it.length,u=e+pr*(m-1);
+      p._it.forEach((it,j)=>{const a=cl(u-j),dim=it.dataset.dm?1-.55*cl(u-j-1):1;
+        it.style.opacity=(a<1||dim<1)?(a*dim).toFixed(3):"";
+        it.style.filter=a<1?`blur(${((1-a)*14).toFixed(1)}px)`:"";
+        it.style.transform=a<1?`translateY(${((1-a)*36).toFixed(1)}px)`:"";
+        const sp=it.classList.contains("sp")?it:it.querySelector(".sp");
+        if(sp){if(a>.25&&ready)sp.classList.add("v");else if(a<.05)sp.classList.remove("v")}})}});
+  P[0].style.setProperty("--sd",(-cl(scrollY/H)*70).toFixed(1)+"px");
+  cta.classList.toggle("s",scrollY>H*.5)}
 addEventListener("scroll",()=>{if(!busy){busy=1;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd();
 </script></body></html>
